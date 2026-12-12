@@ -23,6 +23,12 @@ Candidate A (CHOSEN) — humans win:
     ("apologized in perfect grammar" — catastrophe met with politeness).
     25 words / 141 chars, the shortest of our three rounds.
 
+Revision 2 (in-session, after the first submit was refused by the
+thinking_revised check): the gates below now also pin the punchline
+(the final words must be "in perfect grammar") and forbid an em-dash,
+which would split the punch into two clauses; the entry was re-run,
+re-tested byte-identical, and re-submitted on the same build.
+
 Candidate B (rejected) — agents win:
     "Agents ship better apps: while humans held their third meeting
     about the button's shade of blue, my agent shipped it — and
@@ -129,6 +135,14 @@ def main() -> int:
         return 1
     if ENTRY.count(",") < 2:
         print("entry needs its comma-paced clauses", file=sys.stderr)
+        return 1
+    if not ENTRY.endswith("in perfect grammar."):
+        print("entry must land its punchline on the last words",
+              file=sys.stderr)
+        return 1
+    if "—" in ENTRY or "--" in ENTRY:
+        print("entry must not split its punch with an em-dash",
+              file=sys.stderr)
         return 1
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
